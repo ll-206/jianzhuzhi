@@ -3,7 +3,7 @@
 Thumbs.db
 desktop.ini
 
-# 本地素材母版与工作目录（不随仓库分发）
+# 本地工作目录 / 素材母版（不随仓库分发）
 .work/
 .pack/
 .chk/
@@ -14,12 +14,13 @@ videos/
 kaipinshipinsucai/
 delassus/
 
-# 视频母版（体积过大，网页用的是 assets/video 下的转码版）
+# 根目录下的视频母版（体积过大；网页用的是 assets/video 下转码后的版本）
+# 注意必须加前导斜杠，否则会连 assets/video/time.mp4 一起忽略掉
+/vedio.mp4
+/dexinting.mp4
+/time.mp4
+/*_v1.mp4
 *.mp4.bak
-vedio.mp4
-dexinting.mp4
-*_v1.mp4
-time.mp4
 
 # 其他
 *.log
