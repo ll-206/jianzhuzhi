@@ -1,2 +1,66 @@
-# Computer-Networks-Notes
-A computer networking learning repository containing theoretical notes, configuration experiments, and hands-on labs with Huawei network devices. Covering network protocols, VLAN, STP/MSTP, VRRP, DHCP, NAT, OSPF, link aggregation, and enterprise network architecture.
+# 广州大学 · 建筑志
+
+> 用五座建筑，讲完一所大学的百年。
+
+「建筑志」是一部以广州大学百年校史为线索的交互叙事网页。它不按年表罗列史料，而是把「百年广大」这条文脉交给五座师生每天都会经过的建筑去承载——**钟楼（校训塔）、黄埔校区正门、图书馆、德馨亭、校名石**。
+
+从 1927 年陈炳权以「教育救国」创办私立广州大学，到抗战七迁校址，再到 2000 年五校合并、2024 年黄埔校区启用形成「一校三园」——30 个校史节点与 5 座地标，被编成一条可以自己走完的路。
+
+**参赛信息**：广州大学第二十二届学术科技节网页设计大赛 · 主题「百年华章，码绘未来」· **方向一 · 叙事网页**
+
+---
+
+## 快速开始
+
+无需安装、无需构建、无需服务器——**下载后双击 `index.html` 即可**（`file://` 直接运行）。
+
+```
+index.html          ← 双击这个
+assets/
+  css/    app.css, tokens.css
+  js/     data.js → layout.js → engine.js → views.js → app.js
+  img/    hi / splash / video-poster / svg …
+  video/  intro  time  tower  gate  library  pavilion  stone  (.mp4)
+```
+
+建议 Chrome / Edge，`F11` 全屏观看。
+
+> 开屏影片带原声，但浏览器要求「用户主动点击」后才允许出声，所以需要点一次 **Discover** 解锁声音；索引页的建筑空镜默认静音。
+
+## 观看动线
+
+```
+动态页（40 帧地标蒙太奇）
+   └─ 点 Discover ─▶ 开屏影片（59s）
+          └─ 下滑 ─▶ 衔接片（「广州大学 / 时间轴」）
+                 └─ 时间轴从右缘揭开入场 ─▶ 时间轴（1927—2026，30 个节点）
+                        └─ 右下角箭头 ─▶ 建筑索引（5 座，可拖动 / 滚轮切换）
+                               └─ PUSH ─▶ 地标详情（5 屏：首屏 → 形制 → 细节 → 空间 → 四卡）
+                                      └─ SLIDE_IN ─▶ 其它地标详情
+```
+
+## 技术实现
+
+| 维度 | 方案 |
+| --- | --- |
+| 架构 | 零构建静态站点，原生 HTML / CSS / JavaScript，**无任何第三方库、无任何网络请求** |
+| 运行 | 原生 classic `<script>`，`file://` 下双击即开，不依赖服务器 |
+| 数据 | 全部文案、校史节点、配色、布局参数内联于 `assets/js/data.js`，不使用 `fetch` |
+| 坐标系 | 以 1440 × 900 设计稿为基准，`Stage.s = vw / 1440` 全站等比缩放 |
+| 动画 | `requestAnimationFrame` 主循环 + lerp 缓动滚动 + 视差层；转场用 Web Animations / CSS 弹簧曲线 |
+| 转场 | 圆形像素化遮罩（SVG `feMorphology`）、绿幕揭开的等价实现（`clip-path`）、PUSH / SLIDE_IN 页面推移 |
+| 视频 | 7 段视频，首帧 poster 占位、按需加载；开屏片在动态页期间预热，点击即播 |
+| 降级 | 响应 `prefers-reduced-motion`；`<noscript>` 与运行期异常提示 |
+
+设计稿 1:1 还原：坐标、字号、行高、字距、色值均取自 Figma 文件，不改设计稿。
+
+## 团队
+
+| 分工 | 姓名 | 学院 |
+| --- | --- | --- |
+| 负责人（策划 / 设计还原 / 文案） | 曾烨彤 | 美术与设计学院 |
+| 代码实现（前端 / 动效 / 性能） | 李贤烽 | 网络空间安全学院 |
+
+---
+
+*博学笃行，与时俱进。*

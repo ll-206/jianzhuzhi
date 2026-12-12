@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>广州大学 · 建筑志</title>
+<meta name="description" content="广州大学百年建筑志 —— 交互体验网页">
+<link rel="stylesheet" href="./assets/css/app.css">
+</head>
+<body>
+
+  <!--
+    视图容器：所有视图由 JS 渲染进来
+    衔接片也放在这里面 —— 它要和时间轴在同一个层叠上下文里，
+    时间轴才能压着它的最后一帧从右边滑进来（见 app.css 的 .bridge-video / .is-pullin）
+  -->
+  <div id="app">
+    <!--
+      衔接片的「定格帧」：片子一放完就把这一帧顶上来、把 video 收掉。
+      为什么要多这一层：video 走的是独立的合成层（很多机器上还是硬件 overlay 平面），
+      它盖在正在位移的时间轴上面，结果整屏会一直停在片尾，动画跑完才"啪"地跳出来。
+      换成一张普通 img，就没有这个层的问题了。
+    -->
+    <img id="bridge-still" class="bridge-still" alt="" aria-hidden="true"
+         src="./assets/img/time-still.webp">
+
+    <!-- 开屏 → 时间轴 之间的衔接片（预先加载，避免切换时黑场），由 Bridge 视图开关 is-on -->
+    <video id="bridge-video" class="bridge-video" muted playsinline preload="auto"
+           src="./assets/video/time.mp4"></video>
+  </div>
+
+  <!-- 圆形扩散用的像素化滤镜（马赛克边缘） -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="pixel-wipe" x="0" y="0" width="100%" height="100%">
+        <feFlood x="5" y="5" width="1" height="1" />
+        <feComposite width="10" height="10" />
+        <feTile result="tile" />
+        <feComposite in="SourceGraphic" in2="tile" operator="in" />
+        <feMorphology operator="dilate" radius="5" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!--
+    加载顺序很重要：data → engine → views → app
+    全部 classic script（不要加 type="module"，file:// 下会被 CORS 拦）
+    不加 ?v= 查询串：file:// 下部分浏览器会对带查询串的本地文件报 ERR_FILE_NOT_FOUND
+  -->
+  <script src="./assets/js/data.js" defer></script>
+  <script src="./assets/js/layout.js" defer></script>
+  <script src="./assets/js/engine.js" defer></script>
+  <script src="./assets/js/views.js" defer></script>
+  <script src="./assets/js/app.js" defer></script>
+
+  <noscript>
+    <p style="padding:40px;color:#fff">本作品需要启用 JavaScript。请在浏览器设置中允许脚本后重新打开。</p>
+  </noscript>
+</body>
+</html>

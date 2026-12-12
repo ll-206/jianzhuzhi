@@ -1,0 +1,25 @@
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本地素材母版与工作目录（不随仓库分发）
+.work/
+.pack/
+.chk/
+.gh/
+.tools/
+versions/
+videos/
+kaipinshipinsucai/
+delassus/
+
+# 视频母版（体积过大，网页用的是 assets/video 下的转码版）
+*.mp4.bak
+vedio.mp4
+dexinting.mp4
+*_v1.mp4
+time.mp4
+
+# 其他
+*.log
